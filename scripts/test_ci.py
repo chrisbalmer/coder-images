@@ -19,9 +19,9 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = ["base", "golang", "app", "cortex", "infra", "ubuntu-desktop", "podman", "kali-desktop"]
+IMAGES = ["base", "golang", "app", "cortex", "infra", "ubuntu-desktop", "cad", "podman", "kali-desktop"]
 # app is built on golang, the rest on base.
-DEPENDENTS = ["app", "cortex", "golang", "infra", "ubuntu-desktop"]
+DEPENDENTS = ["app", "cad", "cortex", "golang", "infra", "ubuntu-desktop"]
 CANONICAL = "chrisbalmer/coder-images"
 
 _spec = importlib.util.spec_from_file_location("plan_release", os.path.join(ROOT, "scripts", "plan-release.py"))

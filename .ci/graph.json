@@ -14,6 +14,7 @@
     "cortex": {"from": "base", "description": "Palo Alto Cortex (XSOAR/XSIAM) development environment"},
     "infra": {"from": "base", "description": "Infrastructure tools: Terraform, Terragrunt, Ansible, Helm, Flux, Talos and Cilium CLIs"},
     "ubuntu-desktop": {"from": "base", "description": "Ubuntu with a desktop environment for Coder workspaces"},
+    "cad": {"from": "base", "description": "3D CAD: SolidCraft's headless CLI and MCP server, its Python client, and software Vulkan for rendering"},
     "podman": {"description": "Podman container runtime for Coder workspaces"},
     "kali-desktop": {"description": "Kali Linux desktop for Coder workspaces", "apt_upgrade": true}
   }
