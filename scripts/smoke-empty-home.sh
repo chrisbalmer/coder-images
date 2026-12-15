@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-TESTED=" base cortex golang app infra ubuntu-desktop kali-desktop "
+TESTED=" base cortex golang app infra cad ubuntu-desktop kali-desktop "
 if [ "${1:-}" = --has ]; then
     [[ "$TESTED" == *" ${2:?usage: smoke-empty-home.sh --has <image name>} "* ]]
     exit
@@ -87,6 +87,16 @@ talosctl version --client --short
 cilium version --client
 kubeconform -v
 kubectl version --client' ;;
+    cad) CHECKS="$BASE"'
+solidcraft-cli --version
+test "$(command -v python3)" = "$VIRTUAL_ENV/bin/python3"
+python3 -c "import solidcraft"
+# The venv belongs to coder, so pip install into it works without sudo.
+python3 -c "import os, site, sys; sys.exit(not os.access(site.getsitepackages()[0], os.W_OK))"
+# Renders on lavapipe, not the CPU rasterizer that leaves out highlights.
+solidcraft-cli gpu | grep -q "\"renderer\": \"gpu-software\""
+# The MCP server starts headless with an empty home and answers initialize.
+printf "%s\n" "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"smoke\",\"version\":\"0\"}}}" | timeout 60 solidcraft-cli mcp --headless | grep -q "\"name\":\"solidcraft\""' ;;
     ubuntu-desktop) CHECKS="$BASE
 $DESKTOP"'
 firefox --version' ;;
